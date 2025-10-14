@@ -41,6 +41,11 @@ export class ChartingDataService {
       );
   }
 
+  exportTableWidget(widgetRequest: Widget): Observable<Blob> {
+    return this.http.post(`${this.baseUrl}/ExportWidget`, widgetRequest, {
+      responseType: "blob" // use blob if backend returns a file
+    });
+  }
 
   /**
    * Enhanced error handler

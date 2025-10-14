@@ -12,7 +12,6 @@ import { ChartsOutputModel } from "../Models/ChartsOutputModel";
 import { ChartingDataService } from "../charting-data.service";
 import { Subject, Subscription, timer } from "rxjs";
 import { debounce } from "rxjs/operators";
-import { EventPropertyType } from "Analytic/ClientApp/src/app/Models/eventPropertyType.model";
 import { v4 as uuidv4 } from 'uuid';
 import { TableOutputModel } from "../Models/TableOutputModel";
 import { Widget } from "../Models/Widget";
@@ -20,6 +19,7 @@ import { Enum_Method_Aggregation, Enum_Method_Aggregation_With_Labels, Enum_Time
 import { CustomFilterValueModel, RuleSet } from "../Models/types/types";
 import { ICustomFilter, ISetIntervalFilterOutputEmittorModel, IDateTimeFilterOutputEmittorModel, ICustomFilterOutputEmittorModel, ITimeRange, ICommonFilterOutputEmittorModel } from "../Models/interfaces/interfaces";
 import { ChartSeries, ClientChartModel } from "../Models/ClientChartModel";
+import { EventPropertyType } from "src/app/Models/eventPropertyType.model";
 
 @Component({
   selector: "i2v-charts",
@@ -67,7 +67,7 @@ export abstract class I2vChartsComponent implements OnInit {
   componentId: string;
   customFilterValues: Record<string, CustomFilterValueModel[]>;
 
-  constructor(public cd: ChangeDetectorRef, private chartingDataService: ChartingDataService, private elementRef?: ElementRef) {
+  constructor(public cd: ChangeDetectorRef, protected chartingDataService: ChartingDataService, private elementRef?: ElementRef) {
     // Generate and store a UUID when component is created
     this.componentId = uuidv4();
   }
